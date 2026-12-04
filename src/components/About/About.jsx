@@ -16,7 +16,7 @@ function About() {
     <section id="about" className="mx-auto max-w-6xl px-6 py-24">
       <div className="grid items-start gap-12 md:grid-cols-12 md:gap-16">
         <div className="md:col-span-4">
-          <div className="overflow-hidden rounded-2xl border border-line/20 bg-surface/50">
+          <div className="glass-panel overflow-hidden rounded-2xl">
             <img src={cecibh} alt="Retrato de Cecilia Barranco" className="aspect-[4/5] w-full object-cover object-top" />
           </div>
         </div>

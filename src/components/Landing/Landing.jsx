@@ -4,6 +4,7 @@ import { FaGithub, FaLinkedinIn } from "react-icons/fa";
 import { experienceData } from "../../data/experienceData";
 import { socialsData } from "../../data/socialsData";
 import { parseMonth } from "../../utils/period";
+import neonBanner from "../../assets/png/Neon_Banner.png";
 
 // Pista de carrera profesional: cada rol es una barra posicionada por sus fechas reales.
 function CareerTrack() {
@@ -59,36 +60,53 @@ function CareerTrack() {
 
 function Landing() {
   return (
-    <section id="home" className="mx-auto max-w-6xl px-6 pb-24 pt-36 md:pt-44">
-      <p className="inline-flex items-center gap-2 rounded-full border border-line/15 px-3 py-1 text-sm text-muted">
-        <span className="h-2 w-2 rounded-full bg-accent shadow-[0_0_10px_rgb(var(--accent))]" />
-        Disponible para nuevos proyectos
-      </p>
+    <section id="home" className="mx-auto max-w-6xl px-6 pb-24 pt-24 md:pt-32">
+      <div
+        className="neon-banner glass-panel relative overflow-hidden rounded-[2rem] p-7 md:min-h-[34rem] md:p-12"
+        style={{
+          backgroundImage: `linear-gradient(90deg, rgb(248 244 239 / 0.96) 0%, rgb(248 244 239 / 0.88) 48%, rgb(248 244 239 / 0.46) 100%), url(${neonBanner})`,
+        }}
+      >
+        <div className="relative z-10 grid items-center gap-8 md:min-h-[27rem] md:grid-cols-[1.2fr_0.8fr] md:gap-0">
+          <div>
+            <p className="inline-flex items-center gap-2 rounded-full border border-white/80 bg-white/50 px-3 py-1 text-sm text-muted shadow-sm backdrop-blur">
+              <span className="h-2 w-2 rounded-full bg-accent shadow-[0_0_10px_rgb(var(--accent)/0.55)]" />
+              Disponible para nuevos proyectos
+            </p>
 
-      <h1 className="mt-8 max-w-4xl text-[clamp(2.6rem,7vw,5.5rem)] font-semibold leading-[1.02]">
-        Construyo interfaces que escalan y llegan a producción.
-      </h1>
+            <h1 className="mt-7 max-w-2xl text-[clamp(2.6rem,6vw,5rem)] font-semibold leading-[1.02]">
+              Diseño y construyo productos digitales con propósito.
+            </h1>
 
-      <div className="mt-8 grid gap-8 md:grid-cols-[1fr_auto] md:items-end">
-        <p className="max-w-xl text-lg leading-relaxed text-muted">
-          Soy <span className="text-ink">Cecilia Barranco</span>, ingeniera Frontend y Fullstack con más de 4 años de
-          experiencia en React, TypeScript y .NET Core. Plataformas cívicas, e-commerce e integraciones empresariales B2B.
-        </p>
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">
+              Soy <span className="font-medium text-ink">Cecilia Barranco</span>, ingeniera Frontend y Fullstack. Creo
+              experiencias web que conectan personas, ideas y tecnología.
+            </p>
 
-        <div className="flex flex-wrap items-center gap-3">
-          <a href="#projects" className="rounded-full bg-accent px-6 py-3 font-medium text-bg transition-opacity hover:opacity-90">
-            Ver proyectos
-          </a>
-          <a href="#contacts" className="rounded-full border border-line/25 px-6 py-3 transition-colors hover:border-accent hover:text-accent">
-            Contáctame
-          </a>
-          <span className="mx-1 hidden h-6 w-px bg-line/20 sm:block" />
-          <a href={socialsData.github} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full border border-line/25 px-4 py-3 text-muted transition-colors hover:border-accent hover:text-ink">
-            <FaGithub aria-hidden="true" /> GitHub
-          </a>
-          <a href={socialsData.linkedIn} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full border border-line/25 px-4 py-3 text-muted transition-colors hover:border-accent hover:text-ink">
-            <FaLinkedinIn aria-hidden="true" /> LinkedIn
-          </a>
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <a href="#projects" className="rounded-full bg-accent px-6 py-3 font-medium text-white transition-transform hover:-translate-y-0.5">
+                Explorar proyectos
+              </a>
+              <a href="#contacts" className="rounded-full border border-line/40 bg-white/45 px-6 py-3 transition-colors hover:border-accent hover:text-accent">
+                Hablemos
+              </a>
+              <a href={socialsData.github} target="_blank" rel="noreferrer" aria-label="GitHub" className="grid h-12 w-12 place-items-center rounded-full border border-line/40 bg-white/45 text-muted transition-colors hover:border-accent hover:text-accent">
+                <FaGithub aria-hidden="true" />
+              </a>
+              <a href={socialsData.linkedIn} target="_blank" rel="noreferrer" aria-label="LinkedIn" className="grid h-12 w-12 place-items-center rounded-full border border-line/40 bg-white/45 text-muted transition-colors hover:border-accent hover:text-accent">
+                <FaLinkedinIn aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+
+          <div className="orbit-stage relative mx-auto hidden aspect-square w-full max-w-[23rem] md:grid" aria-hidden="true">
+            <span className="orbit-ring orbit-ring-outer" />
+            <span className="orbit-ring orbit-ring-inner" />
+            <span className="orbit-planet" />
+            <span className="orbit-tag orbit-tag-civic">Plataformas cívicas</span>
+            <span className="orbit-tag orbit-tag-commerce">E-commerce</span>
+            <span className="orbit-tag orbit-tag-ai">IA &amp; producto</span>
+          </div>
         </div>
       </div>
 

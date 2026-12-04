@@ -29,7 +29,7 @@ function Navbar() {
     `transition-colors ${active === id ? "text-ink" : "text-muted hover:text-ink"}`;
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-line/10 bg-bg/70 backdrop-blur-xl">
+    <header className="glass-panel fixed inset-x-0 top-0 z-50 rounded-none border-b border-line/20">
       <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6" aria-label="Principal">
         <a href="#home" className="font-display text-lg font-semibold tracking-tight">
           cecilia<span className="text-accent">.</span>dev
@@ -60,7 +60,7 @@ function Navbar() {
       </nav>
 
       {open && (
-        <div className="flex flex-col gap-5 border-t border-line/10 bg-bg px-6 py-6 md:hidden">
+        <div className="flex flex-col gap-5 border-t border-line/20 bg-surface/90 px-6 py-6 backdrop-blur-xl md:hidden">
           {[...links, { name: "Contacto", id: "contacts" }].map((l) => (
             <a key={l.id} href={`#${l.id}`} onClick={() => setOpen(false)} className="text-lg text-muted hover:text-ink">
               {l.name}

@@ -23,7 +23,7 @@ function Contacts() {
 
   return (
     <section id="contacts" className="mx-auto max-w-6xl px-6 py-24">
-      <div className="rounded-3xl border border-line/20 bg-surface/50 p-8 md:p-16">
+      <div className="glass-panel rounded-3xl p-8 md:p-16">
         <h2 className="max-w-3xl text-4xl font-semibold leading-[1.05] md:text-6xl">
           Hablemos de tu próximo producto.
         </h2>

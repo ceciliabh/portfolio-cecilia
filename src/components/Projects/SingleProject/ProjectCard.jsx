@@ -11,14 +11,14 @@ function ProjectCard({ projectName, projectDesc, tags = [], code, demo, image, f
     <article className="grid items-center gap-8 md:grid-cols-12 md:gap-12">
       {/* Ventana del navegador con la URL real del proyecto */}
       <div className={`md:col-span-7 ${flip ? "md:order-2" : ""}`}>
-        <div className="overflow-hidden rounded-xl border border-line/20 bg-surface/60 shadow-[0_30px_80px_-30px_rgb(var(--accent)/0.25)]">
+        <div className="glass-panel overflow-hidden rounded-xl">
           <div className="flex items-center gap-3 border-b border-line/15 px-4 py-2.5">
             <span className="flex gap-1.5">
               <i className="h-2.5 w-2.5 rounded-full bg-line/25" />
               <i className="h-2.5 w-2.5 rounded-full bg-line/25" />
               <i className="h-2.5 w-2.5 rounded-full bg-line/25" />
             </span>
-            <span className="truncate rounded-md bg-bg/60 px-3 py-0.5 font-mono text-xs text-muted">
+            <span className="truncate rounded-md bg-white/70 px-3 py-0.5 font-mono text-xs text-muted">
               {host(demo) || "proyecto académico"}
             </span>
           </div>
@@ -32,7 +32,7 @@ function ProjectCard({ projectName, projectDesc, tags = [], code, demo, image, f
 
         <ul className="mt-5 flex flex-wrap gap-2">
           {tags.map((t) => (
-            <li key={t} className="rounded-md border border-line/15 px-2.5 py-1 font-mono text-xs text-signal">{t}</li>
+            <li key={t} className="rounded-full border border-line/25 bg-white/40 px-2.5 py-1 font-mono text-xs text-signal">{t}</li>
           ))}
         </ul>
 

@@ -7,7 +7,7 @@ function ExperienceCard({ index, company, jobtitle, startYear, endYear, descript
       id={`role-${index}`}
       data-role
       data-index={index}
-      className="rounded-2xl border border-line/15 bg-surface/50 p-7 transition-colors hover:border-line/30 md:p-9"
+      className="glass-panel rounded-2xl p-7 transition-colors hover:border-white md:p-9"
     >
       <header className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
         <div>
