@@ -16,7 +16,7 @@ function BackToTop() {
     <button
       onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
       aria-label="Volver arriba"
-      className="fixed bottom-6 right-6 z-40 grid h-11 w-11 place-items-center rounded-full border border-line/25 bg-bg/80 text-ink backdrop-blur transition-colors hover:border-accent hover:text-accent"
+      className="glass-panel fixed bottom-6 right-6 z-40 grid h-11 w-11 place-items-center rounded-full text-ink transition-colors hover:border-accent hover:text-accent"
     >
       <FiArrowUp />
     </button>

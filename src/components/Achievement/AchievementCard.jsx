@@ -3,7 +3,7 @@ import { FiExternalLink } from "react-icons/fi";
 
 function AchievementCard({ title, details, date, field, links }) {
   return (
-    <article className="grid gap-3 border-b border-line/15 py-7 md:grid-cols-[9rem_1fr_12rem] md:gap-10">
+    <article className="glass-panel mb-4 grid gap-3 rounded-2xl p-6 md:grid-cols-[9rem_1fr_12rem] md:gap-10">
       <p className="font-mono text-sm text-signal">{date}</p>
       <div>
         <h3 className="text-lg font-semibold leading-snug">{title}</h3>

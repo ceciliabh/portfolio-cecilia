@@ -9,11 +9,11 @@ function Skills() {
 
       <dl className="mt-14 border-t border-line/15">
         {skillGroups.map((group) => (
-          <div key={group.title} className="grid gap-4 border-b border-line/15 py-7 md:grid-cols-[14rem_1fr] md:gap-12">
+          <div key={group.title} className="glass-panel mb-4 grid gap-4 rounded-2xl p-6 md:grid-cols-[14rem_1fr] md:gap-12">
             <dt className="font-display text-xl font-medium">{group.title}</dt>
             <dd className="flex flex-wrap gap-2">
               {group.items.map((item) => (
-                <span key={item} className="rounded-md border border-line/15 bg-surface/50 px-3 py-1.5 text-sm text-muted transition-colors hover:border-accent/50 hover:text-ink">
+                <span key={item} className="glass-chip rounded-md px-3 py-1.5 text-sm text-muted transition-colors hover:border-accent/50 hover:text-ink">
                   {item}
                 </span>
               ))}

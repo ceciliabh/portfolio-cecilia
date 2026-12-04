@@ -23,7 +23,7 @@ function ExperienceCard({ index, company, jobtitle, startYear, endYear, descript
       {highlights.length > 0 && (
         <dl className="mt-7 grid gap-3 sm:grid-cols-2">
           {highlights.map((h) => (
-            <div key={h.label} className="rounded-xl border border-accent/25 bg-accent/5 px-5 py-4">
+            <div key={h.label} className="glass-chip rounded-xl px-5 py-4">
               <dt className="font-display text-4xl font-semibold text-accent">{h.value}</dt>
               <dd className="mt-1 text-sm text-muted">{h.label}</dd>
             </div>
@@ -43,7 +43,7 @@ function ExperienceCard({ index, company, jobtitle, startYear, endYear, descript
       {stack.length > 0 && (
         <ul className="mt-7 flex flex-wrap gap-2">
           {stack.map((s) => (
-            <li key={s} className="rounded-md border border-line/15 px-2.5 py-1 font-mono text-xs text-signal">
+            <li key={s} className="glass-chip rounded-md px-2.5 py-1 font-mono text-xs text-signal">
               {s}
             </li>
           ))}

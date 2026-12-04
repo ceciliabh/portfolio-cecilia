@@ -1,18 +1,18 @@
-import { motion, useReducedMotion } from "framer-motion";
+import { motion as Motion, useReducedMotion } from "framer-motion";
 import { Navbar, Footer, Landing, About, Skills, Experience, Contacts, Projects, Services, Achievement } from '../../components'
 
 function ScrollReveal({ children, delay = 0 }) {
     const reduceMotion = useReducedMotion()
 
     return (
-        <motion.div
+        <Motion.div
             initial={reduceMotion ? false : { opacity: 0, y: 32 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: false, amount: 0.12 }}
             transition={{ duration: 0.65, delay, ease: [0.22, 1, 0.36, 1] }}
         >
             {children}
-        </motion.div>
+        </Motion.div>
     )
 }
 

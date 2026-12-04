@@ -32,19 +32,19 @@ function ProjectCard({ projectName, projectDesc, tags = [], code, demo, image, f
 
         <ul className="mt-5 flex flex-wrap gap-2">
           {tags.map((t) => (
-            <li key={t} className="rounded-full border border-line/25 bg-white/40 px-2.5 py-1 font-mono text-xs text-signal">{t}</li>
+            <li key={t} className="glass-chip rounded-full px-2.5 py-1 font-mono text-xs text-signal">{t}</li>
           ))}
         </ul>
 
         {(demo || code) && (
           <div className="mt-7 flex flex-wrap gap-3 text-sm">
             {demo && (
-              <a href={demo} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 font-medium text-bg transition-colors hover:bg-accent">
+              <a href={demo} target="_blank" rel="noreferrer" className="neon-cta inline-flex items-center gap-2 rounded-full px-5 py-2.5 font-medium">
                 Ver sitio <FiExternalLink />
               </a>
             )}
             {code && (
-              <a href={code} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full border border-line/25 px-5 py-2.5 transition-colors hover:border-accent hover:text-accent">
+              <a href={code} target="_blank" rel="noreferrer" className="glass-chip inline-flex items-center gap-2 rounded-full px-5 py-2.5 transition-colors hover:border-accent hover:text-accent">
                 <FaGithub /> Código
               </a>
             )}

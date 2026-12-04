@@ -26,9 +26,9 @@ function About() {
           <p className="mt-8 max-w-2xl text-lg leading-relaxed">{aboutData.description1}</p>
           <p className="mt-5 max-w-2xl leading-relaxed text-muted">{aboutData.description2}</p>
 
-          <dl className="mt-10 divide-y divide-line/15 border-y border-line/15">
+          <dl className="mt-10 grid gap-2">
             {facts.map((f) => (
-              <div key={f.label} className="grid gap-1 py-4 sm:grid-cols-[9rem_1fr]">
+              <div key={f.label} className="glass-chip grid gap-1 rounded-xl px-4 py-3 sm:grid-cols-[9rem_1fr]">
                 <dt className="text-sm text-muted">{f.label}</dt>
                 <dd>{f.value}</dd>
               </div>

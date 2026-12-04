@@ -43,7 +43,7 @@ function Navbar() {
           ))}
           <a
             href="#contacts"
-            className="rounded-full border border-accent/50 px-4 py-1.5 text-accent transition-colors hover:bg-accent hover:text-bg"
+            className="glass-chip rounded-full px-4 py-1.5 text-accent transition-colors hover:bg-accent hover:text-bg"
           >
             Contacto
           </a>
@@ -60,7 +60,7 @@ function Navbar() {
       </nav>
 
       {open && (
-        <div className="flex flex-col gap-5 border-t border-line/20 bg-surface/90 px-6 py-6 backdrop-blur-xl md:hidden">
+        <div className="glass-panel mx-3 flex flex-col gap-5 rounded-2xl border-t border-line/20 px-6 py-6 md:hidden">
           {[...links, { name: "Contacto", id: "contacts" }].map((l) => (
             <a key={l.id} href={`#${l.id}`} onClick={() => setOpen(false)} className="text-lg text-muted hover:text-ink">
               {l.name}

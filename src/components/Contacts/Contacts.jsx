@@ -32,7 +32,7 @@ function Contacts() {
         </p>
 
         <div className="mt-10 flex flex-wrap items-center gap-3">
-          <a href={`mailto:${contactsData.email}`} className="rounded-full bg-accent px-6 py-3 font-medium text-bg transition-opacity hover:opacity-90">
+          <a href={`mailto:${contactsData.email}`} className="neon-cta rounded-full px-6 py-3 font-medium transition-opacity hover:opacity-90">
             {contactsData.email}
           </a>
           <button
