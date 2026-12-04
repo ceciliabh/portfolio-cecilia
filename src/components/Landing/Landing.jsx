@@ -60,14 +60,14 @@ function CareerTrack() {
 
 function Landing() {
   return (
-    <section id="home" className="mx-auto max-w-6xl px-6 pb-24 pt-24 md:pt-32">
+    <section id="home" className="pb-20 pt-16 md:pt-20">
       <div
-        className="neon-banner glass-panel relative overflow-hidden rounded-[2rem] p-7 md:min-h-[34rem] md:p-12"
+        className="neon-banner relative w-full overflow-hidden py-12 md:min-h-[39rem] md:py-16"
         style={{
-          backgroundImage: `linear-gradient(90deg, rgb(248 244 239 / 0.96) 0%, rgb(248 244 239 / 0.88) 48%, rgb(248 244 239 / 0.46) 100%), url(${neonBanner})`,
+          backgroundImage: `linear-gradient(90deg, rgb(248 244 239 / 0.97) 0%, rgb(248 244 239 / 0.9) 42%, rgb(248 244 239 / 0.66) 100%), url(${neonBanner})`,
         }}
       >
-        <div className="relative z-10 grid items-center gap-8 md:min-h-[27rem] md:grid-cols-[1.2fr_0.8fr] md:gap-0">
+        <div className="relative z-10 mx-auto grid max-w-6xl items-center gap-8 px-6 md:min-h-[27rem] md:grid-cols-[1.2fr_0.8fr] md:gap-0">
           <div>
             <p className="inline-flex items-center gap-2 rounded-full border border-white/80 bg-white/50 px-3 py-1 text-sm text-muted shadow-sm backdrop-blur">
               <span className="h-2 w-2 rounded-full bg-accent shadow-[0_0_10px_rgb(var(--accent)/0.55)]" />
@@ -110,7 +110,9 @@ function Landing() {
         </div>
       </div>
 
-      <CareerTrack />
+      <div className="mx-auto max-w-6xl px-6">
+        <CareerTrack />
+      </div>
     </section>
   );
 }

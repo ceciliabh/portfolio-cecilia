@@ -76,8 +76,33 @@
 }
 
 .neon-banner {
+  isolation: isolate;
   background-position: center;
   background-size: cover;
+}
+
+.neon-banner::after {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: -1;
+  height: 40%;
+  background: linear-gradient(transparent, rgb(var(--accent) / 0.08));
+  content: "";
+  pointer-events: none;
+}
+
+.neon-atmosphere {
+  position: fixed;
+  top: 8vh;
+  right: 0;
+  z-index: 0;
+  width: min(42rem, 90vw);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(218 167 187 / 0.2), rgb(172 151 194 / 0.1) 38%, transparent 70%);
+  filter: blur(12px);
+  pointer-events: none;
+  will-change: transform, opacity;
 }
 
 .orbit-stage {
