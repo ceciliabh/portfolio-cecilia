@@ -448,3 +448,311 @@ main > div:nth-child(even)::before {
     animation: none;
   }
 }
+
+.projects-slider {
+  min-height: 100svh;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.projects-glow {
+  --project-glow: #facad3;
+  position: absolute;
+  top: 8%;
+  left: 50%;
+  z-index: -1;
+  width: min(42rem, 85vw);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--project-glow) 0%, transparent 68%);
+  filter: blur(34px);
+  opacity: 0.38;
+  transform: translateX(-50%);
+  transition: background 470ms ease, opacity 470ms ease;
+  pointer-events: none;
+  animation: project-glow-drift 15s ease-in-out infinite alternate;
+}
+
+.projects-glow::after {
+  content: "";
+  position: absolute;
+  right: -28%;
+  bottom: -12%;
+  width: 58%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--project-glow), transparent 68%);
+  filter: blur(28px);
+  opacity: 0.7;
+  animation: project-glow-drift-secondary 18s ease-in-out infinite alternate;
+}
+
+.project-scene {
+  height: clamp(430px, 52vw, 675px);
+  aspect-ratio: 16 / 9;
+  perspective: 1200px;
+  transform-style: preserve-3d;
+}
+
+.project-word {
+  position: absolute;
+  z-index: 1;
+  display: flex;
+  color: rgb(var(--ink));
+  font-family: "League Gothic", "Arial Narrow", sans-serif;
+  font-size: clamp(10rem, 15vw, 15.5rem);
+  line-height: 0.72;
+  letter-spacing: -0.035em;
+  white-space: nowrap;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.project-word span,
+.project-window {
+  display: block;
+  will-change: transform, opacity;
+}
+
+.project-word-pro {
+  top: 18%;
+  left: 2%;
+  transform-origin: left center;
+}
+
+.project-word-yectos {
+  right: 1%;
+  bottom: 8%;
+  z-index: 3;
+  background: linear-gradient(100deg, rgb(var(--accent)), rgb(var(--signal)));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.project-window {
+  position: absolute;
+  top: 32%;
+  left: 22.5%;
+  z-index: 2;
+  width: 55%;
+  overflow: hidden;
+  border-radius: 1rem;
+  transform-origin: center;
+  backface-visibility: hidden;
+}
+
+.project-window-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  height: 42px;
+  padding: 0 1rem;
+  border-bottom: 1px solid rgb(var(--line) / 0.15);
+  background: rgb(255 255 255 / 0.7);
+}
+
+.project-image-shell {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: linear-gradient(135deg, rgb(255 255 255 / 0.82), rgb(var(--neon-pink) / 0.12));
+}
+
+.project-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.project-image-cover {
+  object-position: top;
+  object-fit: cover;
+}
+
+.project-image-academic {
+  object-position: center;
+  object-fit: contain;
+  padding: 4%;
+  background: rgb(255 255 255 / 0.72);
+}
+
+.project-image-mobile {
+  position: absolute;
+  right: -2%;
+  bottom: -5%;
+  z-index: 2;
+  width: 30%;
+  max-height: 48%;
+  object-fit: contain;
+  border: 1px solid rgb(255 255 255 / 0.8);
+  border-radius: 0.5rem;
+  box-shadow: 0 16px 30px rgb(56 48 50 / 0.16);
+  filter: drop-shadow(0 12px 18px rgb(56 48 50 / 0.12));
+}
+
+.project-reflection {
+  position: absolute;
+  top: -25%;
+  bottom: -25%;
+  left: -50%;
+  z-index: 4;
+  width: 32%;
+  background: linear-gradient(105deg, transparent 15%, rgb(255 255 255 / 0.62), transparent 85%);
+  transform: rotate(12deg) translateX(-220%);
+  pointer-events: none;
+  animation: project-reflection 1.05s 700ms cubic-bezier(.22, 1, .36, 1) 1 both;
+}
+
+.academic-label {
+  position: absolute;
+  bottom: 0.75rem;
+  left: 50%;
+  z-index: 5;
+  border-radius: 999px;
+  padding: 0.35rem 0.7rem;
+  font-family: "Geist Mono Variable", monospace;
+  font-size: 0.7rem;
+  color: rgb(var(--muted));
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.project-details {
+  min-height: 190px;
+}
+
+.project-control {
+  display: inline-grid;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+  place-items: center;
+  border-radius: 999px;
+  color: rgb(var(--ink));
+}
+
+.project-control svg,
+.magnetic-link svg {
+  transition: transform 180ms ease;
+}
+
+.project-control:hover svg {
+  transform: translateX(2px);
+}
+
+.project-control:first-of-type:hover svg {
+  transform: translateX(-2px);
+}
+
+.magnetic-link {
+  transition: transform 180ms cubic-bezier(.22, 1, .36, 1), box-shadow 180ms ease;
+  will-change: transform;
+}
+
+.magnetic-link:hover svg {
+  transform: translateX(3px);
+}
+
+.project-progress {
+  width: 100%;
+}
+
+@keyframes project-reflection {
+  from { transform: rotate(12deg) translateX(-220%); }
+  to { transform: rotate(12deg) translateX(520%); }
+}
+
+@keyframes project-glow-drift {
+  from { transform: translateX(-50%) translate3d(-2%, -1%, 0) scale(0.96); }
+  to { transform: translateX(-50%) translate3d(3%, 2%, 0) scale(1.04); }
+}
+
+@keyframes project-glow-drift-secondary {
+  from { transform: translate(-4%, 2%); }
+  to { transform: translate(7%, -5%); }
+}
+
+@media (max-width: 767px) {
+  .projects-slider {
+    min-height: 0;
+  }
+
+  .project-scene {
+    height: 430px;
+    min-height: 430px;
+    max-height: 430px;
+  }
+
+  .project-window {
+    top: 31%;
+    left: 9%;
+    width: min(82%, 31rem);
+  }
+
+  .project-word {
+    font-size: clamp(7.5rem, 29vw, 10.5rem);
+  }
+
+  .project-word-pro {
+    top: 14%;
+    left: -1%;
+  }
+
+  .project-word-yectos {
+    right: -2%;
+    bottom: 17%;
+  }
+
+  .project-window-bar {
+    height: 36px;
+  }
+
+  .project-details {
+    min-height: 260px;
+  }
+
+  .project-controls {
+    width: 100%;
+  }
+}
+
+@media (max-width: 359px) {
+  .project-scene {
+    height: 400px;
+    min-height: 400px;
+  }
+
+  .project-window {
+    width: 88%;
+  }
+
+  .project-word {
+    font-size: 7rem;
+  }
+
+  .project-control {
+    width: 38px;
+    height: 38px;
+    flex-basis: 38px;
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .magnetic-link,
+  .magnetic-link:hover {
+    transform: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .projects-glow,
+  .projects-glow::after,
+  .project-reflection {
+    animation: none;
+  }
+
+  .project-reflection {
+    display: none;
+  }
+}
