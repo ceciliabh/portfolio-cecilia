@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import {
   motion as Motion,
   useInView,
@@ -71,6 +71,7 @@ function Projects() {
   const [progress, setProgress] = useState(0);
   const captureAnimationRef = useRef(null);
   const changeTimerRef = useRef(null);
+  const settleTimerRef = useRef(null);
   const entranceStartedRef = useRef(false);
   const elapsedRef = useRef(0);
   const lastFrameRef = useRef(null);
@@ -94,21 +95,25 @@ function Projects() {
 
   const project = projectsData[index];
 
-  function cancelCaptureAnimation() {
+  const cancelCaptureAnimation = useCallback(() => {
     if (captureAnimationRef.current) {
       captureAnimationRef.current.forEach((animation) => animation?.cancel());
       captureAnimationRef.current = null;
     }
-
-    function cancelChangeTimer() {
-      if (changeTimerRef.current) {
-        window.clearTimeout(changeTimerRef.current);
-        changeTimerRef.current = null;
-      }
+    if (settleTimerRef.current) {
+      window.clearTimeout(settleTimerRef.current);
+      settleTimerRef.current = null;
     }
-  }
+  }, []);
 
-  function animateCapture(direction = 1) {
+  const cancelChangeTimer = useCallback(() => {
+    if (changeTimerRef.current) {
+      window.clearTimeout(changeTimerRef.current);
+      changeTimerRef.current = null;
+    }
+  }, []);
+
+  const animateCapture = useCallback((direction = 1) => {
     if (reduceMotion || !windowRef.current) return;
     cancelCaptureAnimation();
     const windowNode = windowRef.current;
@@ -121,7 +126,7 @@ function Projects() {
       { duration: 280, easing: "linear", fill: "forwards" },
     );
     captureAnimationRef.current = [exit];
-    window.setTimeout(() => {
+    settleTimerRef.current = window.setTimeout(() => {
       const settle = windowNode.animate(
         framesForDuration(750, (p) => {
           const d = decay(7.5, 0.75, p * 0.75);
@@ -136,10 +141,11 @@ function Projects() {
         { duration: 750, easing: "linear", fill: "both" },
       );
       captureAnimationRef.current = [exit, settle];
+      settleTimerRef.current = null;
     }, 120);
-  }
+  }, [cancelCaptureAnimation, reduceMotion]);
 
-  function changeProject(nextIndex, direction = 1) {
+  const changeProject = useCallback((nextIndex, direction = 1) => {
     const normalized = (nextIndex + projectsData.length) % projectsData.length;
     if (normalized === index) return;
     cancelChangeTimer();
@@ -151,7 +157,7 @@ function Projects() {
       setIndex(normalized);
       changeTimerRef.current = null;
     }, 470);
-  }
+  }, [animateCapture, cancelCaptureAnimation, cancelChangeTimer, index]);
 
   useEffect(() => {
     if (reduceMotion || !isInView || entranceStartedRef.current) return;
@@ -227,12 +233,12 @@ function Projects() {
     };
     frameId = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frameId);
-  }, [isInView, paused, hovered, windowFocused, reduceMotion, index]);
+  }, [isInView, paused, hovered, windowFocused, reduceMotion, index, changeProject]);
 
   useEffect(() => () => {
     cancelCaptureAnimation();
     cancelChangeTimer();
-  }, []);
+  }, [cancelCaptureAnimation, cancelChangeTimer]);
 
   useEffect(() => {
     function keydown(event) {
@@ -242,7 +248,7 @@ function Projects() {
     }
     window.addEventListener("keydown", keydown);
     return () => window.removeEventListener("keydown", keydown);
-  }, [isInView, index]);
+  }, [isInView, index, changeProject]);
 
   function handlePointerMove(event) {
     if (reduceMotion || event.pointerType !== "mouse" || window.matchMedia("(hover: none), (pointer: coarse)").matches) return;

@@ -21,7 +21,7 @@ function Main() {
         <>
             <Navbar />
             <main>
-                <ScrollReveal><Landing /></ScrollReveal>
+                <Landing />
                 <ScrollReveal delay={0.04}><About /></ScrollReveal>
                 <ScrollReveal delay={0.04}><Experience /></ScrollReveal>
                 <ScrollReveal delay={0.04}><Projects /></ScrollReveal>
